@@ -5,6 +5,11 @@ name: release
 permissions:
   contents: write
   packages: write
+  # The relaton/support release workflow calls metanorma/ci with OIDC
+  # trusted publishing, so it requests id-token and pull-requests; a
+  # caller that grants less fails at startup.
+  id-token: write
+  pull-requests: write
 
 on:
   workflow_dispatch:
